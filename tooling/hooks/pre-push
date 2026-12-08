@@ -1,0 +1,8 @@
+#!/bin/sh
+# Local gate: refuse a push whose userscripts would fail the header/URL checks
+# (ci.yml runs the same script server-side, but that only reports — this stops
+# the push before it leaves the machine).
+# Bypass once with `git push --no-verify`.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+exec node tooling/check-userscripts.mjs

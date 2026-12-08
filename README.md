@@ -28,6 +28,7 @@ scripts/<slug>/
   README.md         # behaviour, options, known limits
 tooling/
   check-userscripts.mjs   # header + syntax gate (run by CI)
+  hooks/pre-push          # same gate, run locally before a push
 .github/workflows/ci.yml
 ```
 
@@ -49,6 +50,17 @@ Two rules keep install and auto-update working:
 Header fields the checker enforces: `@name`, `@namespace` (your GitHub repo URL), `@version`
 (semver), `@description`, `@author`, `@match`, `@grant`, and an `@updateURL` equal to
 `@downloadURL` that ends with this file's own repo path.
+
+## Local pre-push hook (optional, per clone)
+
+Block a bad push before it leaves the machine — same check CI runs:
+
+```bash
+git config core.hooksPath tooling/hooks
+```
+
+`.git/hooks/` is per-machine and never committed, so the hook lives in `tooling/hooks/` and git
+is pointed at it. Skip once with `git push --no-verify`.
 
 ## License
 
