@@ -28,7 +28,7 @@ scripts/<slug>/
   README.md         # behaviour, options, known limits
 tooling/
   check-userscripts.mjs   # header + syntax gate (run by CI)
-  hooks/pre-push          # same gate, run locally before a push
+.githooks/pre-push        # same gate, run locally before a push
 .github/workflows/ci.yml
 ```
 
@@ -51,16 +51,19 @@ Header fields the checker enforces: `@name`, `@namespace` (your GitHub repo URL)
 (semver), `@description`, `@author`, `@match`, `@grant`, and an `@updateURL` equal to
 `@downloadURL` that ends with this file's own repo path.
 
-## Local pre-push hook (optional, per clone)
+## Local pre-push hook
 
-Block a bad push before it leaves the machine — same check CI runs:
+`.githooks/pre-push` blocks a push that would fail the header/URL checks — the same gate CI
+runs, but before anything leaves the machine.
+
+Git only looks in `core.hooksPath`, so point it at the tracked folder once per clone (a
+machine-wide `core.hooksPath = .githooks` makes this unnecessary):
 
 ```bash
-git config core.hooksPath tooling/hooks
+git config core.hooksPath .githooks
 ```
 
-`.git/hooks/` is per-machine and never committed, so the hook lives in `tooling/hooks/` and git
-is pointed at it. Skip once with `git push --no-verify`.
+Skip once with `git push --no-verify`.
 
 ## License
 
