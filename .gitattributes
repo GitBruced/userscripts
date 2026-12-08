@@ -1,0 +1,7 @@
+* text=auto
+# Userscripts are plain text loaded by the browser: keep LF so diffs stay clean
+# and the raw URL bytes match what installers expect.
+*.user.js text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+*.yml text eol=lf
